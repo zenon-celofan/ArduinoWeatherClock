@@ -27,7 +27,7 @@
 #include "wifi_utils.h"
 
 // Firmware version and OTA update tracking
-#define FIRMWARE_VERSION "0.1.34"
+#define FIRMWARE_VERSION "0.1.35"
 #define MAX_UPDATE_ATTEMPTS 2
 
 #define GITHUB_REPO_URL "https://github.com/zenon-celofan/ArduinoWeatherClock"
@@ -567,8 +567,12 @@ void setup() {
 
   matrixDisplay.setIntensity(brightness); // Set initial brightness level
 
-  String password;
-  if (loadWiFiCredentials(ssid, password) && connectToWiFi(ssid, password)) {
+  String storedPassword;
+  bool hasCredentials = loadWiFiCredentials(ssid, storedPassword);
+  if (hasCredentials) {
+    password = storedPassword; // Keep global credentials for runtime reconnects
+  }
+  if (hasCredentials && connectToWiFi(ssid, storedPassword)) {
     Serial.println("WiFi connected using stored credentials.");
     displayIPAddress(); // Display IP address in parts
 

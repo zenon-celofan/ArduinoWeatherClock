@@ -43,9 +43,9 @@ Format:
 Omit any file that doesn't need changes. Do NOT add explanations or markdown wrapping."""
 
 models = [
-    "arcee-ai/trinity-large-thinking:free",
-    "deepseek/deepseek-v4-flash:free",
-    "meta-llama/llama-3.3-70b-instruct:free",
+    "openrouter/free",
+    "google/gemma-4-31b-it:free",
+    "z-ai/glm-5.3:free",
 ]
 
 last_err = None

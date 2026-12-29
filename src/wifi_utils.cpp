@@ -46,7 +46,8 @@ bool connectToWiFi(const String &ssid, const String &password,
     WiFi.begin(ssid.c_str(), password.c_str());
     Serial.print("Connecting to WiFi");
 
-    for (int i = 0; i < 20; i++) {
+    // Wait up to 20 seconds; weak 2.4 GHz links can take several seconds to associate
+    for (int i = 0; i < 40; i++) {
         if (WiFi.status() == WL_CONNECTED) {
             Serial.println("\nConnected!");
             Serial.print("IP Address: ");
