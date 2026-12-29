@@ -51,5 +51,3 @@ The device exposes a `/metrics` endpoint for Prometheus monitoring.
 - [Open-Meteo](https://open-meteo.com/)
 - [User Guide](UserGuide.md)
 - [GitHub Repository](https://github.com/zenon-celofan/ArduinoWeatherClock)
-
-NO_CHANGES

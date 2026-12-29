@@ -80,6 +80,8 @@ parts = content.split("===")
 for i in range(1, len(parts), 2):
     header = parts[i].strip()
     body = parts[i + 1].strip() if i + 1 < len(parts) else ""
+    if body == "NO_CHANGES":
+        continue
     path = None
     if header == "UserGuide.md":
         path = "UserGuide.md"
